@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - Himpisao Feeds and Agri Supplies</title>
+
+    <link rel="stylesheet" href="checkout.css">
+    <a href="inventory.html"></a>
+    <a href="Product.html"></a>
+
+    <script src="Backend.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+        <div class="logo">
+            <h2>Himpisao</h2>
+            <p class="company-name">Feeds and Agri Supplies</p>
+        </div>
+
+        <!-- Navigation -->
+        <ul class="menu">
+            <li onclick="window.location.href='Product.html'">
+                📦
+                <span>Products</span>
+            </li>
+
+            <li class="active">
+                🛒
+                <span>Checkout</span>
+            </li>
+
+            <li>
+                📋
+                <span>Orders</span>
+            </li>
+
+            <li>
+                👥
+                <span>Customers</span>
+            </li>
+
+            <li onclick="window.location.href='inventory.html'">
+                📦
+                <span>Inventory</span>
+            </li>
+
+            <li>
+                📊
+                <span>Reports</span>
+            </li>
+
+            <li>
+                ⚙️
+                <span>Settings</span>
+            </li>
+
+        </ul>
+
+        <!-- Logout -->
+        <button class="logout" onclick="location.href='P,O,S.html'">
+            Logout
+        </button>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main">
+
+        <!-- ================= HEADER ================= -->
+        <div class="header">
+
+            <!-- Left -->
+            <div class="header-left">
+                <div class="header-title">
+                    <h2>🛒 Checkout</h2>
+                    <p>Process customer purchase</p>
+                </div>
+            </div>
+
+            <!-- Right -->
+            <div class="header-right">
+                <!-- Date -->
+                <div class="header-date">
+                    <h3 id="currentDate"></h3>
+                    <p id="currentTime"></p>
+                </div>
+
+                <!-- Cashier -->
+                <div class="header-user">
+                    <div class="user-icon">
+                        👤
+                    </div>
+                    <div class="user-info">
+                        <h4>Cashier</h4>
+                        <p>Person 1</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= MENU BUTTON ================= -->
+
+        <button class="menu-btn" onclick="toggleSidebar()">
+            ☰
+        </button>
+
+
+        <!-- ================= CHECKOUT AREA ================= -->
+
+        <div class="checkout-container">
+
+
+            <!-- ================= LEFT SIDE ================= -->
+
+            <div class="checkout-left">
+
+                <!-- Search -->
+                <div class="checkout-toolbar">
+
+                    <input
+                        type="text"
+                        placeholder="Search product..."
+                    >
+
+                    <button class="btn-primary">
+                        + Add Product
+                    </button>
+
+                </div>
+
+
+                <!-- ================= CART TABLE ================= -->
+
+                <div class="cart-card">
+
+                    <table class="cart-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>Product</th>
+
+                                <th>Price</th>
+
+                                <th>Qty</th>
+
+                                <th>Total</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <!-- PRODUCT 1 -->
+
+                            <tr>
+
+                                <td>1</td>
+
+                                <td>
+
+                                    <div class="cart-product">
+
+                                        <div class="cart-image">
+                                        </div>
+
+                                        <div>
+                                            <strong>Rice</strong>
+                                            <p>1 sack</p>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    ₱609.00
+                                </td>
+
+                                <td>
+
+                                    <div class="quantity">
+
+                                        <button>-</button>
+
+                                        <span>1</span>
+
+                                        <button>+</button>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    ₱609.00
+                                </td>
+
+                                <td>
+
+                                    <button class="delete-btn">
+                                        🗑
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- PRODUCT 2 -->
+
+                            <tr>
+
+                                <td>2</td>
+
+                                <td>
+
+                                    <div class="cart-product">
+
+                                        <div class="cart-image">
+                                        </div>
+
+                                        <div>
+                                            <strong>Product Name</strong>
+                                            <p>1 pc</p>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    ₱0.00
+                                </td>
+
+                                <td>
+
+                                    <div class="quantity">
+
+                                        <button>-</button>
+
+                                        <span>1</span>
+
+                                        <button>+</button>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    ₱0.00
+                                </td>
+
+                                <td>
+
+                                    <button class="delete-btn">
+                                        🗑
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- EMPTY ROW -->
+
+                            <tr>
+
+                                <td>3</td>
+
+                                <td>
+
+                                    <div class="cart-product">
+
+                                        <div class="cart-image">
+                                        </div>
+
+                                        <div>
+                                            <strong></strong>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>₱0.00</td>
+
+                                <td>
+
+                                    <div class="quantity">
+
+                                        <button>-</button>
+
+                                        <span>1</span>
+
+                                        <button>+</button>
+
+                                    </div>
+
+                                </td>
+
+                                <td>₱0.00</td>
+
+                                <td>
+
+                                    <button class="delete-btn">
+                                        🗑
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- EMPTY ROW -->
+
+                            <tr>
+
+                                <td>4</td>
+
+                                <td>
+
+                                    <div class="cart-product">
+
+                                        <div class="cart-image">
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>₱0.00</td>
+
+                                <td>
+
+                                    <div class="quantity">
+
+                                        <button>-</button>
+
+                                        <span>1</span>
+
+                                        <button>+</button>
+
+                                    </div>
+
+                                </td>
+
+                                <td>₱0.00</td>
+
+                                <td>
+
+                                    <button class="delete-btn">
+                                        🗑
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- EMPTY ROW -->
+                            <tr>
+                                <td>5</td>
+                                <td>
+                                    <div class="cart-product">
+                                        <div class="cart-image">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>₱0.00</td>
+                                <td>
+                                    <div class="quantity">
+                                        <button>-</button>
+                                        <span>1</span>
+                                        <button>+</button>
+                                    </div>
+                                </td>
+                                <td>₱0.00</td>
+                                <td>
+                                    <button class="delete-btn">
+                                        🗑
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- EMPTY ROW -->
+                            <tr>
+                                <td>6</td>
+                                <td>
+                                    <div class="cart-product">
+                                        <div class="cart-image">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>₱0.00</td>
+                                <td>
+                                    <div class="quantity">
+                                        <button>-</button>
+                                        <span>1</span>
+                                        <button>+</button>
+                                    </div>
+                                </td>
+                                <td>₱0.00</td>
+
+                                <td>
+                                    <button class="delete-btn">
+                                        🗑
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ================= PRODUCT CATEGORIES ================= -->
+                <div class="category-card">
+                    <button class="category active-category">
+                        <span>▦</span>
+                        <p>All Items</p>
+                    </button>
+                    <button class="category">
+                        <span>🌾</span>
+                        <p>Rice</p>
+                    </button>
+                    <button class="category">
+                        <span>🥫</span>
+                        <p>Goods</p>
+                    </button>
+                    <button class="category">
+                        <span>🥤</span>
+                        <p>Drinks</p>
+                    </button>
+                    <button class="category">
+                        <span>🍪</span>
+                        <p>Snacks</p>
+                    </button>
+                    <button class="category">
+                        <span>🏠</span>
+                        <p>Household</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= RIGHT SIDE ================= -->
+            <div class="checkout-summary">
+
+                <!-- Thank You -->
+                <div class="thank-you">
+                    <h2>Thank you! 😊</h2>
+                    <p>Have a great day ahead.</p>
+                </div>
+
+                <!-- Summary -->
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal (6 item)</span>
+                        <strong>₱609.00</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Discount</span>
+                        <strong>₱0.00</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>VAT (12%)</span>
+                        <strong>₱73.08</strong>
+                    </div>
+                    <hr>
+                    <div class="total-row">
+                        <span>TOTAL</span>
+                        <strong>₱687.08</strong>
+                    </div>
+                </div>
+
+                <!-- Cash Received -->
+                <div class="payment-box">
+                    <div>
+                        <p>Cash Received</p>
+                        <h2>₱1,000.00</h2>
+                    </div>
+                    <span>💵</span>
+                </div>
+
+                <!-- Change -->
+                <div class="payment-box">
+                    <div>
+                        <p>Change</p>
+                        <h2>₱317.92</h2>
+                    </div>
+                    <span>🪙</span>
+                </div>
+
+                <!-- Payment Method -->
+                <h3 class="payment-title">
+                    PAYMENT METHOD
+                </h3>
+
+                <div class="payment-methods">
+                    <button class="payment active-payment">
+                        💵 Cash
+                    </button>
+                    <button class="payment">
+                        💳 Card
+                    </button>
+                    <button class="payment">
+                        📱 E-Wallet
+                    </button>
+                    <button class="payment">
+                        ••• Others
+                    </button>
+                </div>
+
+                <!-- Checkout -->
+                <button class="checkout-btn">
+                    ✓ CHECKOUT / PAY
+                </button>
+
+                <!-- Bottom Buttons -->
+                <div class="checkout-buttons">
+                    <button class="clear-btn">
+                        🗑 Clear Cart
+                    </button>
+                    <button class="hold-btn">
+                        ⏸ Hold Order
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <div class="connection">
+            <span>🖥 Terminal 01</span>
+            <span>🟢 Connected</span>
+        </div>
+    </main>
+</div>
+</body>
+</html>

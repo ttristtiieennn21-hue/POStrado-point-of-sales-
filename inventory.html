@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - Himpisao Feeds and Agri Supplies</title>
+
+    <link rel="stylesheet" href="inventory.css">
+    <a href="Product.html"></a>
+    <a href="Checkout.html"></a>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <h2>Himpisao</h2>
+
+        <p class="company-name">
+            Feeds and Agri Supplies
+        </p>
+
+    </div>
+
+    <ul class="menu">
+        <li onclick="window.location.href='Product.html'">
+            📦
+            <span>Product</span>
+        </li>
+        <li onclick="window.location.href='Checkout.html'">
+            🛒
+            <span>Checkout</span>
+        </li>
+        <li>
+            📋
+            <span>Orders</span>
+        </li>
+        <li>
+            👥
+            <span>Customers</span>
+        </li>
+        <li class="active">
+            📦
+            <span>Inventory</span>
+        </li>
+        <li>
+            📊
+            <span>Reports</span>
+        </li>
+        <li>
+            ⚙️
+            <span>Settings</span>
+        </li>
+    </ul>
+
+
+    <button
+        class="logout"
+        onclick="location.href='P,O,S.html'">
+        Logout
+    </button>
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+<main class="main-content">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+    <header class="page-header">
+        <div class="page-title">
+            <h1>Inventory</h1>
+            <p>
+                Store the product details
+            </p>
+        </div>
+
+        <div class="date">
+            <strong>
+                July 25, 2026
+            </strong>
+            <small>
+                Saturday 6:00 pm
+            </small>
+        </div>
+
+        <div class="user-info">
+            <span>
+                👤
+            </span>
+            <div>
+                <strong>
+                    Cashier Y.User
+                </strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================
+         SIDEBAR TOGGLE
+    ================================================== -->
+    <button
+        class="toggle-btn"
+        onclick="toggleSidebar()">
+        ☰
+    </button>
+
+    <!-- =================================================
+         SEARCH + ADD PRODUCT
+    ================================================== -->
+    <section class="inventory-content">
+        <div class="inventory-actions">
+            <div class="search-area">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search product or scan barcode."
+                    oninput="searchInventory()">
+            </div>
+
+            <button
+                class="add-button"
+                onclick="openAddProduct()">
+                + Add Product
+            </button>
+
+        </div>
+
+        <!-- =================================================
+             INVENTORY TABLE
+        ================================================== -->
+        <div class="inventory-table">
+            <div class="inventory-table-header">
+                <span>#</span>
+                <span>Product Name</span>
+                <span>Category</span>
+                <span>Stock</span>
+                <span>Price</span>
+                <span>Actions</span>
+            </div>
+            <div id="inventoryList"></div>
+            <div
+                class="empty-inventory"
+                id="emptyInventory">
+                <div class="empty-icon">
+                    📋
+                </div>
+                <h2>
+                    No products found
+                </h2>
+                <p>
+                    There are no products in the inventory yet.
+                </p>
+                <button
+                    class="empty-add-button"
+                    onclick="openAddProduct()">
+                    + Add Product
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- =====================================================
+     SELECT PRODUCT MODAL
+===================================================== -->
+<div
+    class="modal-overlay"
+    id="selectProductModal">
+    <div class="select-product-modal">
+        <div class="modal-header">
+            <h2>
+                Select Product
+            </h2>
+            <button
+                class="close-button"
+                onclick="closeSelectProduct()">
+                ×
+            </button>
+        </div>
+
+        <!-- PRODUCT 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img
+                    src="product1.jpg"
+                    alt="Product 1">
+            </div>
+            <div class="product-info">
+                <strong>
+                    Product Name
+                </strong>
+                <span>
+                    Category
+                </span>
+                <span>
+                    ₱0.00
+                </span>
+            </div>
+            <button
+                class="select-product-button"
+                onclick="selectProduct(
+                    'Product Name',
+                    'Category',
+                    '₱0.00',
+                    'product1.jpg'
+                )">
+                +
+            </button>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img
+                    src="product2.jpg"
+                    alt="Product 2">
+            </div>
+            <div class="product-info">
+                <strong>
+                    Product Name 2
+                </strong>
+                <span>
+                    Category
+                </span>
+                <span>
+                    ₱0.00
+                </span>
+            </div>
+            <button
+                class="select-product-button"
+                onclick="selectProduct(
+                    'Product Name 2',
+                    'Category',
+                    '₱0.00',
+                    'product2.jpg'
+                )">
+                +
+            </button>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img
+                    src="product3.jpg"
+                    alt="Product 3">
+            </div>
+            <div class="product-info">
+                <strong>
+                    Product Name 3
+                </strong>
+                <span>
+                    Category
+                </span>
+                <span>
+                    ₱0.00
+                </span>
+            </div>
+            <button
+                class="select-product-button"
+                onclick="selectProduct(
+                    'Product Name 3',
+                    'Category',
+                    '₱0.00',
+                    'product3.jpg'
+                )">
+                +
+            </button>
+        </div>
+        <button
+            class="add-stock-button"
+            onclick="openStockForm()">
+            Add Stock
+        </button>
+    </div>
+</div>
+
+<!-- =====================================================
+     ADD STOCK MODAL
+===================================================== -->
+<div
+    class="modal-overlay"
+    id="stockModal">
+    <div class="stock-modal">
+        <div class="modal-header">
+            <h2>
+                Add Stock
+            </h2>
+            <button
+                class="close-button"
+                onclick="closeStockForm()">
+                ×
+            </button>
+        </div>
+
+        <!-- SELECTED PRODUCT -->
+        <div class="selected-product">
+            <div class="selected-product-image">
+                <img
+                    id="selectedProductImage"
+                    src="product1.jpg"
+                    alt="Selected Product">
+            </div>
+            <div class="product-info">
+                <input
+                    type="text"
+                    id="selectedProductName"
+                    value="Product Name"
+                    placeholder="Enter product name">
+                <span id="selectedProductCategory">
+                    Category
+                </span>
+                <span id="selectedProductPrice">
+                    ₱0.00
+                </span>
+            </div>
+        </div>
+
+        <!-- PRODUCT PICTURE -->
+        <div class="form-group">
+            <label>
+                Product Picture
+            </label>
+            <input
+                type="file"
+                id="productImage"
+                accept="image/*"
+                onchange="previewProductImage()">
+        </div>
+
+        <!-- QUANTITY + UNIT -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>
+                    Quantity
+                </label>
+                <input
+                    type="number"
+                    id="stockQuantity"
+                    min="1"
+                    placeholder="Enter stock quantity">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    Unit
+                </label>
+                <input
+                    type="text"
+                    id="stockUnit"
+                    placeholder="Enter unit measurement">
+            </div>
+        </div>
+
+        <!-- EXPIRATION + REORDER -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>
+                    Expiration Date
+                </label>
+                <input
+                    type="date"
+                    id="expirationDate">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    Reorder Level
+                </label>
+                <input
+                    type="number"
+                    id="reorderLevel"
+                    min="0"
+                    placeholder="Enter re stock level">
+            </div>
+
+        </div>
+
+        <!-- AREA -->
+        <div class="form-group">
+            <label>
+                Area
+            </label>
+            <input
+                type="text"
+                id="stockArea"
+                placeholder="Enter shelf area">
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="modal-buttons">
+            <button
+                class="cancel-button"
+                onclick="closeStockForm()">
+                Cancel
+            </button>
+            <button
+                class="save-button"
+                onclick="saveStock()">
+                Add Stock
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================================
+     EDIT PRODUCT MODAL
+===================================================== -->
+<div
+    class="modal-overlay"
+    id="editProductModal">
+    <div class="stock-modal">
+        <div class="modal-header">
+            <h2>
+                Edit Product
+            </h2>
+            <button
+                class="close-button"
+                onclick="closeEditProduct()">
+                ×
+            </button>
+        </div>
+        <div class="form-group">
+            <label>
+                Product Name
+            </label>
+            <input
+                type="text"
+                id="editProductName"
+                placeholder="Enter product name">
+        </div>
+        <div class="form-group">
+            <label>
+                Product Picture
+            </label>
+            <input
+                type="file"
+                id="editProductImage"
+                accept="image/*"
+                onchange="previewEditImage()">
+        </div>
+        <div class="selected-product">
+            <div class="selected-product-image">
+                <img
+                    id="editProductImagePreview"
+                    src=""
+                    alt="Product Preview">
+            </div>
+        </div>
+        <div class="modal-buttons">
+            <button
+                class="cancel-button"
+                onclick="closeEditProduct()">
+                Cancel
+            </button>
+            <button
+                class="save-button"
+                onclick="saveEditedProduct()">
+                Save Changes
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================================
+     PRODUCT DETAILS / VIEW MODAL
+===================================================== -->
+<div
+    class="modal-overlay"
+    id="viewProductModal">
+    <div class="view-product-modal">
+        <!-- HEADER -->
+        <div class="view-modal-header">
+            <div class="view-modal-title">
+                <span class="view-title-icon">
+                    📦
+                </span>
+                <h2>
+                    Product Details
+                </h2>
+            </div>
+            <button
+                class="view-close-button"
+                onclick="closeViewProduct()">
+                ×
+            </button>
+        </div>
+
+        <!-- PRODUCT BASIC INFORMATION -->
+        <div class="view-product-content">
+            <div class="view-product-image">
+                <img
+                    id="viewProductImage"
+                    src=""
+                    alt="Product Image">
+
+            </div>
+            <div class="view-product-basic">
+                <h1 id="viewProductName">
+                    Product Name
+                </h1>
+                <div class="view-category">
+                    <span>
+                        🏷
+                    </span>
+                    <span id="viewProductCategory">
+                        Category
+                    </span>
+                </div>
+                <div class="view-price">
+                    <span id="viewProductPrice">
+                        ₱0.00
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <div class="view-details-grid">
+
+            <!-- STOCK -->
+            <div class="detail-box">
+                <div class="detail-icon">
+                    📦
+                </div>
+                <div>
+                    <small>
+                        Stock
+                    </small>
+                    <strong id="viewProductStock">
+                        0
+                    </strong>
+                </div>
+            </div>
+
+            <!-- PRICE -->
+            <div class="detail-box">
+                <div class="detail-icon">
+                    ₱
+                </div>
+                <div>
+                    <small>
+                        Price
+                    </small>
+                    <strong id="viewProductPriceBox">
+                        ₱0.00
+                    </strong>
+                </div>
+            </div>
+
+            <!-- EXPIRATION -->
+            <div class="detail-box">
+                <div class="detail-icon">
+                    📅
+                </div>
+                <div>
+                    <small>
+                        Expiration Date
+                    </small>
+                    <strong id="viewProductExpiration">
+                        -
+                    </strong>
+                </div>
+            </div>
+
+            <!-- REORDER LEVEL -->
+            <div class="detail-box">
+                <div class="detail-icon">
+                    🔄
+                </div>
+                <div>
+                    <small>
+                        Reorder Level
+                    </small>
+                    <strong id="viewProductReorder">
+                        -
+                    </strong>
+                </div>
+            </div>
+
+            <!-- AREA -->
+            <div class="detail-box detail-box-full">
+                <div class="detail-icon">
+                    📍
+                </div>
+                <div>
+                    <small>
+                        Area
+                    </small>
+                    <strong id="viewProductArea">
+                        -
+                    </strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="view-modal-footer">
+            <button
+                class="view-done-button"
+                onclick="closeViewProduct()">
+                × Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let selectedProduct = null;
+
+let editingProductIndex = null;
+
+let uploadedProductImage = "";
+
+let editedProductImage = "";
+
+
+
+/* =====================================================
+   GET SAVED INVENTORY
+===================================================== */
+
+let inventory =
+    JSON.parse(
+        localStorage.getItem(
+            "himpisaoInventory"
+        )
+    ) || [];
+
+
+
+/* =====================================================
+   OPEN SELECT PRODUCT
+===================================================== */
+
+function openAddProduct() {
+
+    document
+        .getElementById(
+            "selectProductModal"
+        )
+        .classList.add("show");
+
+}
+
+
+
+/* =====================================================
+   CLOSE SELECT PRODUCT
+===================================================== */
+
+function closeSelectProduct() {
+
+    document
+        .getElementById(
+            "selectProductModal"
+        )
+        .classList.remove("show");
+
+}
+
+
+
+/* =====================================================
+   SELECT PRODUCT
+===================================================== */
+
+function selectProduct(
+    name,
+    category,
+    price,
+    image
+) {
+
+
+    selectedProduct = {
+
+        name: name,
+
+        category: category,
+
+        price: price,
+
+        image: image
+
+    };
+
+
+    document
+        .getElementById(
+            "selectedProductName"
+        )
+        .value = name;
+
+
+    document
+        .getElementById(
+            "selectedProductCategory"
+        )
+        .textContent = category;
+
+
+    document
+        .getElementById(
+            "selectedProductPrice"
+        )
+        .textContent = price;
+
+
+    document
+        .getElementById(
+            "selectedProductImage"
+        )
+        .src = image;
+
+
+    uploadedProductImage = image;
+
+
+    closeSelectProduct();
+
+    openStockForm();
+
+}
+
+
+
+/* =====================================================
+   PREVIEW PRODUCT IMAGE
+===================================================== */
+
+function previewProductImage() {
+
+
+    const imageInput =
+        document.getElementById(
+            "productImage"
+        );
+
+
+    const file =
+        imageInput.files[0];
+
+
+    if (!file) {
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function(event) {
+
+
+        uploadedProductImage =
+            event.target.result;
+
+
+        document
+            .getElementById(
+                "selectedProductImage"
+            )
+            .src =
+                uploadedProductImage;
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+
+/* =====================================================
+   OPEN STOCK FORM
+===================================================== */
+
+function openStockForm() {
+
+
+    if (!selectedProduct) {
+
+        alert(
+            "Please select a product first."
+        );
+
+        return;
+
+    }
+
+
+    document
+        .getElementById(
+            "stockModal"
+        )
+        .classList.add("show");
+
+}
+
+
+
+/* =====================================================
+   CLOSE STOCK FORM
+===================================================== */
+
+function closeStockForm() {
+
+    document
+        .getElementById(
+            "stockModal"
+        )
+        .classList.remove("show");
+
+}
+
+
+
+/* =====================================================
+   SAVE STOCK
+===================================================== */
+
+function saveStock() {
+
+
+    const name =
+        document
+            .getElementById(
+                "selectedProductName"
+            )
+            .value
+            .trim();
+
+
+    const quantity =
+        document
+            .getElementById(
+                "stockQuantity"
+            )
+            .value;
+
+
+    const unit =
+        document
+            .getElementById(
+                "stockUnit"
+            )
+            .value;
+
+
+    const expiration =
+        document
+            .getElementById(
+                "expirationDate"
+            )
+            .value;
+
+
+    const reorder =
+        document
+            .getElementById(
+                "reorderLevel"
+            )
+            .value;
+
+
+    const area =
+        document
+            .getElementById(
+                "stockArea"
+            )
+            .value;
+
+
+
+    if (!selectedProduct) {
+
+        alert(
+            "Please select a product first."
+        );
+
+        return;
+
+    }
+
+
+
+    if (!name) {
+
+        alert(
+            "Please enter a product name."
+        );
+
+        return;
+
+    }
+
+
+
+    if (
+        !quantity ||
+        Number(quantity) <= 0
+    ) {
+
+        alert(
+            "Please enter a valid stock quantity."
+        );
+
+        return;
+
+    }
+
+
+
+    /* Create product */
+
+    const newProduct = {
+
+        id: Date.now(),
+
+        name: name,
+
+        category:
+            selectedProduct.category,
+
+        price:
+            selectedProduct.price,
+
+        quantity:
+            Number(quantity),
+
+        unit:
+            unit || "-",
+
+        expiration:
+            expiration || "-",
+
+        reorder:
+            reorder || "-",
+
+        area:
+            area || "-",
+
+        image:
+            uploadedProductImage ||
+            selectedProduct.image
+
+    };
+
+
+
+    inventory.push(
+        newProduct
+    );
+
+
+
+    localStorage.setItem(
+        "himpisaoInventory",
+        JSON.stringify(inventory)
+    );
+
+
+
+    displayInventory();
+
+
+    closeStockForm();
+
+
+
+    /* Clear form */
+
+    document
+        .getElementById(
+            "stockQuantity"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "stockUnit"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "expirationDate"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "reorderLevel"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "stockArea"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "productImage"
+        )
+        .value = "";
+
+
+
+    selectedProduct = null;
+
+    uploadedProductImage = "";
+
+}
+
+
+
+/* =====================================================
+   DISPLAY INVENTORY
+===================================================== */
+
+function displayInventory(
+    products = inventory
+) {
+
+
+    const inventoryList =
+        document.getElementById(
+            "inventoryList"
+        );
+
+
+    const emptyInventory =
+        document.getElementById(
+            "emptyInventory"
+        );
+
+
+    inventoryList.innerHTML = "";
+
+
+
+    if (
+        products.length === 0
+    ) {
+
+        emptyInventory.style.display =
+            "flex";
+
+        return;
+
+    }
+
+
+
+    emptyInventory.style.display =
+        "none";
+
+
+
+    products.forEach(
+        function(product) {
+
+
+            const actualIndex =
+                inventory.findIndex(
+                    function(item) {
+
+                        return item.id === product.id;
+
+                    }
+                );
+
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "inventory-row";
+
+
+
+            /* Product image */
+
+            let productImage = "";
+
+
+            if (product.image) {
+
+                productImage = `
+
+                    <img
+                        src="${product.image}"
+                        alt="Product Image"
+                        class="inventory-product-image">
+
+                `;
+
+            } else {
+
+                productImage = `
+
+                    <div class="inventory-product-image no-image">
+
+                        📦
+
+                    </div>
+
+                `;
+
+            }
+
+
+
+            row.innerHTML = `
+
+                <span>
+                    ${actualIndex + 1}
+                </span>
+
+
+                <span class="inventory-product-name">
+
+                    <div class="product-name-wrapper">
+
+                        ${productImage}
+
+                        <strong>
+                            ${product.name}
+                        </strong>
+
+                    </div>
+
+                </span>
+
+
+                <span>
+                    ${product.category}
+                </span>
+
+
+                <span>
+                    ${product.quantity}
+                    ${product.unit}
+                </span>
+
+
+                <span>
+                    ${product.price}
+                </span>
+
+
+                <span class="inventory-actions-cell">
+
+
+                    <button
+                        class="view-button"
+                        onclick="viewProduct(${actualIndex})">
+
+                        View
+
+                    </button>
+
+
+                    <button
+                        class="edit-button"
+                        onclick="editProduct(${actualIndex})">
+
+                        Edit
+
+                    </button>
+
+
+                    <button
+                        class="delete-button"
+                        onclick="deleteProduct(${actualIndex})">
+
+                        Delete
+
+                    </button>
+
+
+                </span>
+
+            `;
+
+
+            inventoryList.appendChild(row);
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   SEARCH INVENTORY
+===================================================== */
+
+function searchInventory() {
+
+
+    const searchValue =
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .value
+            .toLowerCase()
+            .trim();
+
+
+
+    if (!searchValue) {
+
+        displayInventory();
+
+        return;
+
+    }
+
+
+
+    const filteredProducts =
+        inventory.filter(
+            function(product) {
+
+
+                return (
+
+                    product.name
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                    ||
+
+                    product.category
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                    ||
+
+                    product.unit
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                );
+
+            }
+        );
+
+
+
+    displayInventory(
+        filteredProducts
+    );
+
+}
+
+
+
+/* =====================================================
+   VIEW PRODUCT
+===================================================== */
+
+function viewProduct(index) {
+
+
+    const product =
+        inventory[index];
+
+
+    if (!product) {
+
+        return;
+
+    }
+
+
+
+    /* Product image */
+
+    const productImage =
+        document.getElementById(
+            "viewProductImage"
+        );
+
+
+    if (product.image) {
+
+        productImage.src =
+            product.image;
+
+    } else {
+
+        productImage.src =
+            "product1.jpg";
+
+    }
+
+
+
+    /* Product name */
+
+    document
+        .getElementById(
+            "viewProductName"
+        )
+        .textContent =
+            product.name;
+
+
+
+    /* Category */
+
+    document
+        .getElementById(
+            "viewProductCategory"
+        )
+        .textContent =
+            product.category;
+
+
+
+    /* Price */
+
+    document
+        .getElementById(
+            "viewProductPrice"
+        )
+        .textContent =
+            product.price;
+
+
+    document
+        .getElementById(
+            "viewProductPriceBox"
+        )
+        .textContent =
+            product.price;
+
+
+
+    /* Stock */
+
+    document
+        .getElementById(
+            "viewProductStock"
+        )
+        .textContent =
+            product.quantity +
+            " " +
+            product.unit;
+
+
+
+    /* Expiration */
+
+    document
+        .getElementById(
+            "viewProductExpiration"
+        )
+        .textContent =
+            product.expiration;
+
+
+
+    /* Reorder Level */
+
+    document
+        .getElementById(
+            "viewProductReorder"
+        )
+        .textContent =
+            product.reorder;
+
+
+
+    /* Area */
+
+    document
+        .getElementById(
+            "viewProductArea"
+        )
+        .textContent =
+            product.area;
+
+
+
+    /* Open product details modal */
+
+    document
+        .getElementById(
+            "viewProductModal"
+        )
+        .classList.add("show");
+
+}
+
+
+
+/* =====================================================
+   CLOSE VIEW PRODUCT
+===================================================== */
+
+function closeViewProduct() {
+
+
+    document
+        .getElementById(
+            "viewProductModal"
+        )
+        .classList.remove("show");
+
+}
+
+
+
+/* =====================================================
+   EDIT PRODUCT
+===================================================== */
+
+function editProduct(index) {
+
+
+    const product =
+        inventory[index];
+
+
+    if (!product) {
+
+        return;
+
+    }
+
+
+    editingProductIndex =
+        index;
+
+
+    document
+        .getElementById(
+            "editProductName"
+        )
+        .value =
+            product.name;
+
+
+    editedProductImage =
+        product.image || "";
+
+
+
+    if (product.image) {
+
+        document
+            .getElementById(
+                "editProductImagePreview"
+            )
+            .src =
+                product.image;
+
+    }
+
+
+
+    document
+        .getElementById(
+            "editProductModal"
+        )
+        .classList.add("show");
+
+}
+
+
+
+/* =====================================================
+   PREVIEW EDIT IMAGE
+===================================================== */
+
+function previewEditImage() {
+
+
+    const imageInput =
+        document.getElementById(
+            "editProductImage"
+        );
+
+
+    const file =
+        imageInput.files[0];
+
+
+    if (!file) {
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event) {
+
+
+            editedProductImage =
+                event.target.result;
+
+
+            document
+                .getElementById(
+                    "editProductImagePreview"
+                )
+                .src =
+                    editedProductImage;
+
+        };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+
+/* =====================================================
+   SAVE EDITED PRODUCT
+===================================================== */
+
+function saveEditedProduct() {
+
+
+    if (
+        editingProductIndex === null
+    ) {
+
+        return;
+
+    }
+
+
+
+    const newName =
+        document
+            .getElementById(
+                "editProductName"
+            )
+            .value
+            .trim();
+
+
+
+    if (!newName) {
+
+        alert(
+            "Please enter a product name."
+        );
+
+        return;
+
+    }
+
+
+
+    inventory[
+        editingProductIndex
+    ].name =
+        newName;
+
+
+
+    if (editedProductImage) {
+
+        inventory[
+            editingProductIndex
+        ].image =
+            editedProductImage;
+
+    }
+
+
+
+    localStorage.setItem(
+        "himpisaoInventory",
+        JSON.stringify(inventory)
+    );
+
+
+
+    displayInventory();
+
+
+    closeEditProduct();
+
+}
+
+
+
+/* =====================================================
+   CLOSE EDIT PRODUCT
+===================================================== */
+
+function closeEditProduct() {
+
+
+    document
+        .getElementById(
+            "editProductModal"
+        )
+        .classList.remove("show");
+
+
+    editingProductIndex = null;
+
+    editedProductImage = "";
+
+
+    document
+        .getElementById(
+            "editProductImage"
+        )
+        .value = "";
+
+}
+
+
+
+/* =====================================================
+   DELETE PRODUCT
+===================================================== */
+
+function deleteProduct(index) {
+
+
+    const product =
+        inventory[index];
+
+
+    if (!product) {
+
+        return;
+
+    }
+
+
+
+    const confirmDelete =
+        confirm(
+
+            "Are you sure you want to remove " +
+            product.name +
+            " from the inventory?"
+
+        );
+
+
+
+    if (!confirmDelete) {
+
+        return;
+
+    }
+
+
+
+    inventory.splice(
+        index,
+        1
+    );
+
+
+
+    localStorage.setItem(
+        "himpisaoInventory",
+        JSON.stringify(inventory)
+    );
+
+
+
+    displayInventory();
+
+}
+
+
+
+/* =====================================================
+   TOGGLE SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+
+    document
+        .querySelector(
+            ".sidebar"
+        )
+        .classList.toggle(
+            "hidden"
+        );
+
+
+    document
+        .querySelector(
+            ".main-content"
+        )
+        .classList.toggle(
+            "expanded"
+        );
+
+}
+
+
+
+/* =====================================================
+   CLOSE MODALS WHEN CLICKING OUTSIDE
+===================================================== */
+
+window.onclick = function(event) {
+
+
+    const selectModal =
+        document.getElementById(
+            "selectProductModal"
+        );
+
+
+    const stockModal =
+        document.getElementById(
+            "stockModal"
+        );
+
+
+    const editModal =
+        document.getElementById(
+            "editProductModal"
+        );
+
+
+    const viewModal =
+        document.getElementById(
+            "viewProductModal"
+        );
+
+
+
+    if (event.target === selectModal) {
+
+        closeSelectProduct();
+
+    }
+
+
+    if (event.target === stockModal) {
+
+        closeStockForm();
+
+    }
+
+
+    if (event.target === editModal) {
+
+        closeEditProduct();
+
+    }
+
+
+    if (event.target === viewModal) {
+
+        closeViewProduct();
+
+    }
+
+};
+
+
+
+/* =====================================================
+   LOAD INVENTORY
+===================================================== */
+
+displayInventory();
+
+
+</script>
+
+
+</body>
+
+</html>

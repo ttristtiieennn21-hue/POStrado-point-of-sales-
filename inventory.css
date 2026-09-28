@@ -1,0 +1,1699 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #F6F3EA;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    background: #0B4A34;
+    color: white;
+
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.3s;
+
+    z-index: 1000;
+}
+
+.sidebar.hidden {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+
+/* LOGO */
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo h2 {
+    font-size: 22px;
+}
+
+.company-name {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #d6d6d6;
+}
+
+
+/* MENU */
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    margin-bottom: 10px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.menu li:hover {
+    background: #145A32;
+}
+
+.menu li.active {
+    background: #145A32;
+    font-weight: bold;
+}
+
+
+/* LOGOUT */
+
+.logout {
+    margin-top: auto;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #D4AF37;
+    color: #0B4A34;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    margin-left: 250px;
+
+    padding: 30px;
+
+    min-height: 100vh;
+
+    transition: 0.3s;
+}
+
+.main-content.expanded {
+    margin-left: 0;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+    display: flex;
+    align-items: center;
+
+    background: white;
+
+    padding: 20px 25px;
+
+    border-radius: 15px;
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+
+/* TITLE */
+
+.page-title {
+    flex: 1;
+}
+
+.page-title h1 {
+    color: #0B4A34;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.page-title h1::before {
+    content: "📦";
+    margin-right: 10px;
+}
+
+.page-title p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* DATE */
+
+.date {
+    background: #F6F3EA;
+
+    border: 2px solid #D4AF37;
+
+    padding: 10px 18px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    margin-right: 15px;
+}
+
+.date strong {
+    display: block;
+    color: #0B4A34;
+}
+
+.date small {
+    color: #777;
+}
+
+
+/* USER */
+
+.user-info {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    background: #0B4A34;
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 12px;
+}
+
+.user-info span {
+    width: 45px;
+    height: 45px;
+
+    background: #D4AF37;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================
+   TOGGLE BUTTON
+========================= */
+
+.toggle-btn {
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #0B4A34;
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   SEARCH + ADD BUTTON
+========================= */
+
+.inventory-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.search-area {
+    width: 50%;
+}
+
+.search-area input {
+    width: 100%;
+
+    padding: 13px 18px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 10px;
+
+    background: white;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.search-area input:focus {
+    border-color: #0B4A34;
+}
+
+
+/* ADD PRODUCT */
+
+.add-button {
+    padding: 13px 22px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #0B4A34;
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: #145A32;
+}
+
+/* =========================
+   INVENTORY TABLE
+========================= */
+
+.inventory-table {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    background: white;
+
+    border: 1px solid #e1e1e1;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    min-height: 450px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+
+}
+
+
+/* =========================
+   TABLE HEADER
+========================= */
+
+.inventory-table-header {
+
+    display: grid;
+
+    grid-template-columns:
+        60px
+        2fr
+        1.5fr
+        1fr
+        1fr
+        1.2fr;
+
+    align-items: center;
+
+    padding: 14px 20px;
+
+    background: #eef3f0;
+
+    color: #0B4A34;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    border-radius: 8px;
+
+    margin: 10px;
+}
+
+
+/* =========================
+   EMPTY INVENTORY
+========================= */
+
+.empty-inventory {
+
+    min-height: 370px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+}
+
+
+/* EMPTY ICON */
+
+.empty-icon {
+
+    width: 100px;
+
+    height: 100px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #F6F3EA;
+
+    border-radius: 50%;
+
+    font-size: 48px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* EMPTY TITLE */
+
+.empty-inventory h2 {
+
+    color: #0B4A34;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* EMPTY TEXT */
+
+.empty-inventory p {
+
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* =========================
+   EMPTY ADD BUTTON
+========================= */
+
+.empty-add-button {
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #0B4A34;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.empty-add-button:hover {
+
+    background: #145A32;
+
+}
+
+/* =========================
+   MODAL BACKGROUND
+========================= */
+
+.modal-overlay {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.45);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+
+/* =========================
+   MODAL HEADER
+========================= */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: #0B4A34;
+}
+
+.close-button {
+    border: none;
+
+    background: none;
+
+    font-size: 28px;
+
+    color: #777;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   SELECT PRODUCT MODAL
+========================= */
+
+.select-product-modal {
+    width: 430px;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.product-card {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    background: #eeeeee;
+
+    padding: 10px;
+
+    border-radius: 10px;
+
+    margin-bottom: 12px;
+}
+
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    width: 60px;
+    height: 60px;
+
+    background: #F6F3EA;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    font-size: 25px;
+}
+
+
+/* PRODUCT INFO */
+
+.product-info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.product-info strong {
+    font-size: 14px;
+}
+
+.product-info span {
+    font-size: 12px;
+    color: #555;
+}
+
+
+/* PLUS BUTTON */
+
+.select-product-button {
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: black;
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.select-product-button:hover {
+    background: #0B4A34;
+}
+
+
+/* =========================
+   ADD STOCK BUTTON
+========================= */
+
+.add-stock-button {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #00843D;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin-top: 5px;
+}
+
+.add-stock-button:hover {
+    background: #006f32;
+}
+
+
+/* =========================
+   ADD STOCK MODAL
+========================= */
+
+.stock-modal {
+    width: 500px;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+
+/* SELECTED PRODUCT */
+
+.selected-product {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    background: #eeeeee;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+}
+
+.selected-product-image {
+    width: 70px;
+    height: 70px;
+
+    background: #F6F3EA;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    font-size: 30px;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.form-row {
+    display: flex;
+
+    gap: 15px;
+}
+
+.form-row .form-group {
+    width: 50%;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+
+    color: #0B4A34;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 11px 13px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #0B4A34;
+}
+
+
+/* =========================
+   MODAL BUTTONS
+========================= */
+
+.modal-buttons {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.cancel-button,
+.save-button {
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.cancel-button {
+    background: #eee;
+
+    color: #555;
+}
+
+.save-button {
+    background: #D4AF37;
+
+    color: #0B4A34;
+}
+
+.save-button:hover {
+    background: #e3bf4a;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+
+    .date {
+        margin-right: 0;
+    }
+
+    .user-info {
+        justify-content: center;
+    }
+
+    .inventory-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-area {
+        width: 100%;
+    }
+
+    .select-product-modal,
+    .stock-modal {
+        width: 90%;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-row .form-group {
+        width: 100%;
+    }
+    .inventory-table {
+    overflow-x: auto;
+}
+
+.inventory-table-header {
+    min-width: 650px;
+}
+
+.empty-inventory {
+    min-width: 650px;
+}
+
+}
+/* =====================================================
+   INVENTORY TABLE
+===================================================== */
+
+.inventory-table {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    background: white;
+
+    border: 1px solid #e1e1e1;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    min-height: 450px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.04);
+
+}
+
+
+/* =====================================================
+   TABLE HEADER
+===================================================== */
+
+.inventory-table-header {
+
+    display: grid;
+
+    grid-template-columns:
+        60px
+        2fr
+        1.5fr
+        1fr
+        1fr
+        1.3fr;
+
+    align-items: center;
+
+    padding: 14px 20px;
+
+    margin: 10px;
+
+    background: #eef3f0;
+
+    color: #0B4A34;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    border-radius: 8px;
+
+}
+
+
+/* =====================================================
+   INVENTORY ROW
+===================================================== */
+
+.inventory-row {
+
+    display: grid;
+
+    grid-template-columns:
+        60px
+        2fr
+        1.5fr
+        1fr
+        1fr
+        1.3fr;
+
+    align-items: center;
+
+    padding: 16px 20px;
+
+    margin: 0 10px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #444;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+
+}
+
+
+.inventory-row:hover {
+
+    background: #f8faf9;
+
+}
+
+
+/* PRODUCT NAME */
+
+.inventory-product-name {
+
+    color: #0B4A34;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.inventory-actions-cell {
+
+    display: flex;
+
+    gap: 7px;
+
+}
+
+
+.view-button,
+.delete-button {
+
+    border: none;
+
+    padding: 7px 11px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+.view-button {
+
+    background: #0B4A34;
+
+    color: white;
+
+}
+
+
+.view-button:hover {
+
+    background: #145A32;
+
+}
+
+
+.delete-button {
+
+    background: #eeeeee;
+
+    color: #555;
+
+}
+
+
+.delete-button:hover {
+
+    background: #dcdcdc;
+
+}
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-inventory {
+
+    min-height: 370px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+}
+
+
+.empty-icon {
+
+    width: 100px;
+
+    height: 100px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #F6F3EA;
+
+    border-radius: 50%;
+
+    font-size: 48px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.empty-inventory h2 {
+
+    color: #0B4A34;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.empty-inventory p {
+
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.empty-add-button {
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #0B4A34;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+.empty-add-button:hover {
+
+    background: #145A32;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .inventory-table {
+
+        overflow-x: auto;
+
+    }
+
+
+    .inventory-table-header,
+    .inventory-row {
+
+        min-width: 750px;
+
+    }
+
+}
+/* ==========================
+        PRODUCT IMAGE
+========================== */
+
+.product-image img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+
+.selected-product-image img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+
+/* ==========================
+        PRODUCT NAME INPUT
+========================== */
+
+#selectedProductName{
+    width:100%;
+    border:none;
+    background:transparent;
+    font-size:16px;
+    font-weight:bold;
+    color:#0d4a2d;
+    outline:none;
+    padding:2px 0;
+}
+
+#selectedProductName:focus{
+    border-bottom:2px solid #d9a63c;
+}
+
+
+/* ==========================
+        EDIT BUTTON
+========================== */
+
+.edit-button{
+    background:#d9a63c;
+    color:#0d4a2d;
+    border:none;
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.edit-button:hover{
+    background:#c6952f;
+}
+
+
+/* ==========================
+        EDIT IMAGE PREVIEW
+========================== */
+
+#editProductImagePreview{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:10px;
+}
+/* ==========================
+        INVENTORY PRODUCT
+        IMAGE + NAME
+========================== */
+
+.product-name-wrapper{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+
+/* Product picture */
+
+.inventory-product-image{
+    width:42px;
+    height:42px;
+    object-fit:cover;
+    border-radius:8px;
+    border:1px solid #e5e5e5;
+    background:#f7f2e4;
+    flex-shrink:0;
+}
+
+
+/* If there is no picture */
+
+.inventory-product-image.no-image{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+}
+
+
+/* Product name */
+
+.inventory-product-name strong{
+    color:#0d4a2d;
+    font-weight:600;
+}
+
+
+/* ==========================
+        INVENTORY ROW
+========================== */
+
+.inventory-row{
+    min-height:65px;
+    display:grid;
+
+    /*
+        # 
+        Product Name
+        Category
+        Stock
+        Price
+        Actions
+    */
+
+    grid-template-columns:
+        50px
+        2fr
+        1.3fr
+        1fr
+        1fr
+        1.5fr;
+
+    align-items:center;
+
+    padding:8px 16px;
+
+    border-bottom:1px solid #eeeeee;
+
+    background:#ffffff;
+
+    transition:background-color 0.2s ease;
+}
+
+
+.inventory-row:hover{
+    background:#faf8f1;
+}
+
+
+/* ==========================
+        ACTION BUTTONS
+========================== */
+
+.inventory-actions-cell{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+
+.view-button,
+.edit-button,
+.delete-button{
+    border:none;
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+
+/* View */
+
+.view-button{
+    background:#0d4a2d;
+    color:white;
+}
+
+
+.view-button:hover{
+    background:#083b23;
+}
+
+
+/* Edit */
+
+.edit-button{
+    background:#d9a63c;
+    color:#0d4a2d;
+}
+
+
+.edit-button:hover{
+    background:#c8952d;
+}
+
+
+/* Delete */
+
+.delete-button{
+    background:#eeeeee;
+    color:#333333;
+}
+
+
+.delete-button:hover{
+    background:#dddddd;
+}
+
+
+/* ==========================
+        TABLE HEADER
+========================== */
+
+.inventory-table-header{
+    display:grid;
+
+    grid-template-columns:
+        50px
+        2fr
+        1.3fr
+        1fr
+        1fr
+        1.5fr;
+
+    align-items:center;
+
+    padding:12px 16px;
+
+    background:#edf3ef;
+
+    border-radius:10px;
+
+    color:#0d4a2d;
+
+    font-weight:bold;
+
+    font-size:13px;
+}
+/* =====================================================
+        PRODUCT DETAILS MODAL
+===================================================== */
+
+.view-product-modal{
+    width:720px;
+    max-width:90%;
+    background:#ffffff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+
+/* ==========================
+        MODAL HEADER
+========================== */
+
+.view-modal-header{
+    height:75px;
+    background:#0d4a2d;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 28px;
+}
+
+
+.view-modal-title{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+
+.view-modal-title h2{
+    margin:0;
+    font-size:24px;
+}
+
+
+.view-title-icon{
+    font-size:28px;
+}
+
+
+.view-close-button{
+    border:none;
+    background:transparent;
+    color:white;
+
+    font-size:32px;
+    line-height:1;
+
+    cursor:pointer;
+}
+
+
+.view-close-button:hover{
+    color:#d9a63c;
+}
+
+
+
+/* ==========================
+        PRODUCT CONTENT
+========================== */
+
+.view-product-content{
+    display:flex;
+    gap:28px;
+
+    padding:28px;
+}
+
+
+.view-product-image{
+    width:210px;
+    height:200px;
+
+    flex-shrink:0;
+
+    border-radius:12px;
+    overflow:hidden;
+
+    background:#f7f2e4;
+}
+
+
+.view-product-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+
+
+/* ==========================
+        BASIC INFO
+========================== */
+
+.view-product-basic{
+    flex:1;
+    padding-top:4px;
+}
+
+
+.view-product-basic h1{
+    margin:0 0 12px;
+
+    color:#0d4a2d;
+
+    font-size:30px;
+}
+
+
+.view-category{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+
+    padding:7px 13px;
+
+    background:#edf3ef;
+
+    color:#0d4a2d;
+
+    border-radius:20px;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+
+.view-price{
+    margin-top:22px;
+
+    padding-bottom:18px;
+
+    border-bottom:1px solid #e5e5e5;
+}
+
+
+.view-price span{
+    color:#d9a63c;
+
+    font-size:28px;
+    font-weight:bold;
+}
+
+
+
+/* ==========================
+        DETAILS GRID
+========================== */
+
+.view-details-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+
+    padding:0 28px 28px;
+}
+
+
+.detail-box{
+    min-height:72px;
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    padding:14px 16px;
+
+    background:#f4f7f5;
+
+    border-radius:12px;
+}
+
+
+.detail-box-full{
+    grid-column:1 / -1;
+}
+
+
+.detail-icon{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    background:#e7f0eb;
+
+    border-radius:50%;
+
+    color:#0d4a2d;
+
+    font-size:20px;
+}
+
+
+.detail-box small{
+    display:block;
+
+    margin-bottom:5px;
+
+    color:#527063;
+
+    font-size:12px;
+    font-weight:bold;
+}
+
+
+.detail-box strong{
+    display:block;
+
+    color:#173f2c;
+
+    font-size:16px;
+}
+
+
+
+/* ==========================
+        MODAL FOOTER
+========================== */
+
+.view-modal-footer{
+    display:flex;
+    justify-content:flex-end;
+
+    padding:18px 28px;
+
+    border-top:1px solid #eeeeee;
+}
+
+
+.view-done-button{
+    border:none;
+
+    padding:11px 25px;
+
+    background:#0d4a2d;
+    color:white;
+
+    border-radius:9px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+
+.view-done-button:hover{
+    background:#083b23;
+}
+
+
+
+/* ==========================
+        RESPONSIVE
+========================== */
+
+@media(max-width:700px){
+
+    .view-product-content{
+        flex-direction:column;
+    }
+
+
+    .view-product-image{
+        width:100%;
+        height:200px;
+    }
+
+
+    .view-details-grid{
+        grid-template-columns:1fr;
+    }
+
+
+    .detail-box-full{
+        grid-column:auto;
+    }
+
+}
