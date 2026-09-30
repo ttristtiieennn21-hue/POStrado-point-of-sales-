@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customers - Himpisao Feeds and Agri Supplies</title>
+
+    <!-- Customer CSS -->
+    <link rel="stylesheet" href="customers.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ==========================
+            SIDEBAR
+    =========================== -->
+
+    <aside class="sidebar">
+
+    <div class="logo">
+        <h2>Himpisao</h2>
+        <p class="company-name">Feeds and Agri Supplies</p>
+    </div>
+
+    <ul class="menu">
+
+    <li>
+        <span class="menu-icon">🛒</span>
+        <a href="Checkout.html">Checkout</a>
+    </li>
+
+    <li>
+        <span class="menu-icon">📋</span>
+        <a href="Orders.html">Orders</a>
+    </li>
+
+    <li class="active">
+        <span class="menu-icon">👥</span>
+        <a href="Customers.html">Customers</a>
+    </li>
+
+    <li>
+        <span class="menu-icon">📦</span>
+        <a href="inventory.html">Inventory</a>
+    </li>
+
+    <li>
+        <span class="menu-icon">📊</span>
+        <a href="Reports.html">Reports</a>
+    </li>
+
+    <li>
+        <span class="menu-icon">⚙️</span>
+        <a href="Settings.html">Settings</a>
+    </li>
+
+</ul>
+
+    <button class="logout">
+        Logout
+    </button>
+
+</aside>
+
+
+    <!-- ==========================
+            MAIN CONTENT
+    =========================== -->
+
+    <main class="main">
+
+
+        <!-- ==========================
+                HEADER
+        =========================== -->
+
+        <header class="header">
+
+            <div class="header-left">
+
+                <div class="header-icon">
+                    👥
+                </div>
+
+                <div>
+                    <h2>Customers</h2>
+                    <p>Store the customer details</p>
+                </div>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <!-- DATE -->
+
+                <div class="header-date">
+
+                    <h3>July 25, 2026</h3>
+
+                    <p>Saturday 6:00 pm</p>
+
+                </div>
+
+
+                <!-- CASHIER -->
+
+                <div class="header-user">
+
+                    <div class="user-icon">
+                        👤
+                    </div>
+
+                    <div class="user-info">
+
+                        <h4>Cashier</h4>
+
+                        <p>R.Paquiana</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==========================
+                MENU BUTTON
+        =========================== -->
+
+        <button class="menu-btn" onclick="toggleSidebar()">
+            ☰
+        </button>
+
+
+        <!-- ==========================
+                CUSTOMER SUMMARY
+        =========================== -->
+
+        <div class="dashboard">
+
+
+            <!-- TOTAL CUSTOMERS -->
+
+            <div class="summary-card">
+
+                <h2>128</h2>
+
+                <p>Total Customers</p>
+
+                <span>All Time</span>
+
+            </div>
+
+
+            <!-- LOYAL CUSTOMERS -->
+
+            <div class="summary-card">
+
+                <h2>48</h2>
+
+                <p>Loyal Customers</p>
+
+                <span>35.16% in total</span>
+
+            </div>
+
+
+            <!-- NEW CUSTOMERS -->
+
+            <div class="summary-card">
+
+                <h2>12</h2>
+
+                <p>New This Month</p>
+
+                <span>+3 from last month</span>
+
+            </div>
+
+
+            <!-- TOTAL SPENDING -->
+
+            <div class="summary-card">
+
+                <h2>₱87,450.00</h2>
+
+                <p>Total Spending</p>
+
+                <span>All Customers</span>
+
+            </div>
+
+
+            <!-- ADD CUSTOMER -->
+
+            <button class="add-customer-btn" onclick="openCustomerModal()">
+                ➕ Add New Customer
+
+            </button>
+
+        </div>
+
+
+        <!-- ==========================
+                TOOLBAR
+        =========================== -->
+
+        <section class="customer-toolbar">
+
+
+            <!-- SEARCH -->
+
+            <input
+                type="text"
+                class="customer-search"
+                placeholder="Search customer name, contact or email..."
+            >
+
+
+            <!-- CUSTOMER FILTER -->
+
+            <select class="customer-filter">
+
+                <option>All Customers</option>
+
+                <option>Active Customers</option>
+
+                <option>Inactive Customers</option>
+
+            </select>
+
+
+            <!-- LOYALTY FILTER -->
+
+            <select class="customer-filter">
+
+                <option>All Loyalty Status</option>
+
+                <option>Gold Member</option>
+
+                <option>Silver</option>
+
+                <option>Bronze</option>
+
+                <option>Regular</option>
+
+            </select>
+
+
+            <!-- EXPORT -->
+
+            <button class="export-btn">
+
+                ↓ Export
+
+            </button>
+
+        </section>
+
+
+        <!-- ==========================
+                CUSTOMER TABLE
+        =========================== -->
+
+        <section class="customer-table-container">
+
+            <table class="customer-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Customer Name</th>
+
+                        <th>Contact</th>
+
+                        <th>Loyalty Status</th>
+
+                        <th>Total Purchases</th>
+
+                        <th>Last Purchases</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- CUSTOMER 1 -->
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+
+                            <div class="customer-name">
+
+                                <div class="customer-avatar">
+                                    👤
+                                </div>
+
+                                Juan Dela Cruz
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            0917 123 4567
+                        </td>
+
+                        <td>
+
+                            <span class="loyalty gold-member">
+                                ★ Gold Member
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ₱12,450.00
+                        </td>
+
+                        <td>
+                            Jul 20, 2026
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button class="view-btn" title="View">
+                                    👁
+                                </button>
+
+                                <button class="edit-btn" title="Edit">
+                                    ✎
+                                </button>
+
+                                <button class="delete-btn" title="Delete">
+                                    🗑
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CUSTOMER 2 -->
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+
+                            <div class="customer-name">
+
+                                <div class="customer-avatar">
+                                    👤
+                                </div>
+
+                                Maria Santos
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            0908 765 4321
+                        </td>
+
+                        <td>
+
+                            <span class="loyalty silver">
+                                ★ Silver
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ₱8,320.00
+                        </td>
+
+                        <td>
+                            Jul 18, 2026
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button class="view-btn">
+                                    👁
+                                </button>
+
+                                <button class="edit-btn">
+                                    ✎
+                                </button>
+
+                                <button class="delete-btn">
+                                    🗑
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CUSTOMER 3 -->
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+
+                            <div class="customer-name">
+
+                                <div class="customer-avatar">
+                                    👤
+                                </div>
+
+                                Carlos Reyes
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            0915 987 6543
+                        </td>
+
+                        <td>
+
+                            <span class="loyalty silver">
+                                ★ Silver
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ₱6,870.00
+                        </td>
+
+                        <td>
+                            Jul 15, 2026
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button class="view-btn">
+                                    👁
+                                </button>
+
+                                <button class="edit-btn">
+                                    ✎
+                                </button>
+
+                                <button class="delete-btn">
+                                    🗑
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CUSTOMER 4 -->
+
+                    <tr>
+
+                        <td>4</td>
+
+                        <td>
+
+                            <div class="customer-name">
+
+                                <div class="customer-avatar">
+                                    👤
+                                </div>
+
+                                Ana Garcia
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            0927 654 3210
+                        </td>
+
+                        <td>
+
+                            <span class="loyalty bronze">
+                                Bronze
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ₱3,240.00
+                        </td>
+
+                        <td>
+                            Jul 12, 2026
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button class="view-btn">
+                                    👁
+                                </button>
+
+                                <button class="edit-btn">
+                                    ✎
+                                </button>
+
+                                <button class="delete-btn">
+                                    🗑
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CUSTOMER 5 -->
+
+                    <tr>
+
+                        <td>5</td>
+
+                        <td>
+
+                            <div class="customer-name">
+
+                                <div class="customer-avatar">
+                                    👤
+                                </div>
+
+                                Luis Martinez
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            0933 111 2222
+                        </td>
+
+                        <td>
+
+                            <span class="loyalty regular">
+                                👤 Regular
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ₱1,980.00
+                        </td>
+
+                        <td>
+                            Jul 10, 2026
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button class="view-btn">
+                                    👁
+                                </button>
+
+                                <button class="edit-btn">
+                                    ✎
+                                </button>
+
+                                <button class="delete-btn">
+                                    🗑
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CUSTOMER 6 -->
+
+                    <tr>
+
+                        <td>6</td>
+
+                        <td>
+
+                            <div class="customer-name">
+
+                                <div class="customer-avatar">
+                                    👤
+                                </div>
+
+                                Sofia Cruz
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            0966 444 5555
+                        </td>
+
+                        <td>
+
+                            <span class="loyalty gold-member">
+                                ★ Gold Member
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ₱15,670.00
+                        </td>
+
+                        <td>
+                            Jul 8, 2026
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button class="view-btn">
+                                    👁
+                                </button>
+
+                                <button class="edit-btn">
+                                    ✎
+                                </button>
+
+                                <button class="delete-btn">
+                                    🗑
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+
+            <!-- ==========================
+                    PAGINATION
+            =========================== -->
+
+            <div class="pagination">
+
+                <button>‹</button>
+
+                <button class="current">1</button>
+
+                <button>2</button>
+
+                <button>3</button>
+
+                <button>...</button>
+
+                <button>10</button>
+
+                <button>›</button>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- ==========================
+        ADD CUSTOMER MODAL
+=========================== -->
+
+<div class="modal" id="customerModal">
+
+    <div class="modal-box">
+
+        <h2>Add New Customer</h2>
+
+
+        <div class="form-group">
+
+            <label>Customer Name</label>
+
+            <input
+                type="text"
+                placeholder="Enter customer name"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Contact Number</label>
+
+            <input
+                type="text"
+                placeholder="Enter contact number"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                placeholder="Enter email"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Loyalty Status</label>
+
+            <select>
+
+                <option>Regular</option>
+
+                <option>Bronze</option>
+
+                <option>Silver</option>
+
+                <option>Gold Member</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="cancel-btn"
+                onclick="closeCustomerModal()"
+            >
+                Cancel
+            </button>
+
+            <button class="save-btn">
+                Save Customer
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================
+        JAVASCRIPT
+=========================== -->
+
+<script>
+
+function toggleSidebar() {
+
+    const sidebar = document.querySelector(".sidebar");
+
+    sidebar.classList.toggle("hide");
+
+}
+
+
+function openCustomerModal() {
+
+    document.getElementById("customerModal").style.display = "flex";
+
+}
+
+
+function closeCustomerModal() {
+
+    document.getElementById("customerModal").style.display = "none";
+
+}
+
+
+window.onclick = function(event) {
+
+    const modal = document.getElementById("customerModal");
+
+    if (event.target === modal) {
+
+        modal.style.display = "none";
+
+    }
+
+};
+
+</script>
+
+</body>
+
+</html>
